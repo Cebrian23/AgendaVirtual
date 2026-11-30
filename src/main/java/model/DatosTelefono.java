@@ -8,15 +8,15 @@ public abstract class DatosTelefono {
 	@Column(length = 5)
     private String prefijo;
 	@Column(unique = true, length = 20)
-    private String telefono;
+    private String numero;
     
-    public void setTelefono(String Prefijo, String Telefono) {
+    public void setTelefono(String Prefijo, String Numero) {
         this.prefijo = Prefijo;
-        this.telefono = Telefono;
+        this.numero = Numero;
     }
     
     public String getTelefono() {
-    	return (prefijo + telefono);
+    	return (this.prefijo + this.numero);
     }
     
     public void setPrefijo(String Prefijo) {
@@ -27,11 +27,11 @@ public abstract class DatosTelefono {
     	return prefijo;
     }
     
-    public void setNumero(String Telefono) {
-		this.telefono = Telefono;
+    public void setNumero(String Numero) {
+		this.numero = Numero;
     }
     
     public String getNumero() {
-    	return telefono;
+    	return numero;
     }
 }
