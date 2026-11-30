@@ -18,11 +18,15 @@ public class Contacto extends DatosTelefono {
         setNumero("");
     }
 
-    Contacto(String Prefijo, String Telefono) {
-        setTelefono(Prefijo, Telefono);
+    Contacto(String Prefijo, String Numero) {
+        setTelefono(Prefijo, Numero);
     }
     
     public Long getId() {
     	return id;
+    }
+
+    public void setId(Long id) {
+    	this.id = id;
     }
 }
