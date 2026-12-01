@@ -42,6 +42,10 @@ public class AgendaService {
 	}
 
     public Usuario actualizarPersona(Usuario usuario) {
+        if (!repository.existsById(usuario.getId())) {
+            throw new IllegalArgumentException("No se encontró la persona con el ID proporcionado");
+        }
+
         if (!apiNinja.validarEmail(usuario.getEmail())) {
             throw new IllegalArgumentException("El correo electrónico no es válido");
         }

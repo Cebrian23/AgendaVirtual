@@ -34,6 +34,10 @@ public class ContactoService {
 	}
 
     public Contacto actualizarContacto(Contacto contacto) {
+        if (!repository.existsById(contacto.getId())) {
+            throw new IllegalArgumentException("No se encontró el contacto con el ID proporcionado");
+        }
+
         if (contacto.getPrefijo() != "" && contacto.getNumero() != "" && !apiNinja.validarTelefono(contacto.getPrefijo(), contacto.getNumero())) {
             throw new IllegalArgumentException("El teléfono no es válido");
         }
