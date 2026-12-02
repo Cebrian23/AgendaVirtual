@@ -25,29 +25,49 @@ public class AgendaController {
     }
 
     @GetMapping
-    public List<Usuario> obtenerPersonas() {
-        return service.obtenerPersonas();
+    public ResponseEntity<List<Usuario>> obtenerPersonas() {
+        return ResponseEntity.ok(service.obtenerPersonas());
     }
 
     @GetMapping("/{id}")
-    public Usuario obtenerPersona(@PathVariable Long id) {
-        return service.obtenerPersona(id);
+    public ResponseEntity<Usuario> obtenerPersona(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(service.obtenerPersona(id));
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
     
     
     @PostMapping
-	public Usuario crearPersona(@RequestBody Usuario usuario) {
-    	return service.crearPersona(usuario);
+	public ResponseEntity<Usuario> crearPersona(@RequestBody Usuario usuario) {
+        try {
+            return ResponseEntity.ok(service.crearPersona(usuario));
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 	
 	@PutMapping
 	public ResponseEntity<Usuario> actualizarPersona(@RequestBody Usuario usuario){
-		return ResponseEntity.ok(service.actualizarPersona(usuario));
+        try {
+            return ResponseEntity.ok(service.actualizarPersona(usuario));
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
 	}
 	
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminarPersona(@PathVariable Long id){
-		service.eliminarPersona(id);
-        return ResponseEntity.noContent().build();
+        try {
+            service.eliminarPersona(id);
+
+            return ResponseEntity.ok().build();
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
 	}
 }
