@@ -25,28 +25,49 @@ public class ContactoController {
 	}
 	
 	@GetMapping
-	public List<Contacto> obtenerContactos() {
-		return service.obtenerContactos();
+	public ResponseEntity<List<Contacto>> obtenerContactos() {
+		return ResponseEntity.ok(service.obtenerContactos());
 	}
 
     @GetMapping("/{id}")
-    public Contacto obtenerContacto(@PathVariable Long id) {
-        return service.obtenerContacto(id);
+    public ResponseEntity<Contacto> obtenerContacto(@PathVariable Long id) {
+        try {
+            return ResponseEntity.ok(service.obtenerContacto(id));
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 	
 	@PostMapping
-	public Contacto crearContacto(@RequestBody Contacto contacto) {
-		return service.crearContacto(contacto);
+	public ResponseEntity<Contacto> crearContacto(@RequestBody Contacto contacto) {
+		try {
+			return ResponseEntity.ok(service.crearContacto(contacto));
+		}
+		catch (IllegalArgumentException e) {
+			return ResponseEntity.badRequest().build();
+		}
 	}
 	
 	@PutMapping
 	public ResponseEntity<Contacto> actualizarContacto(@RequestBody Contacto contacto){
-		return ResponseEntity.ok(service.actualizarContacto(contacto));
+        try {
+            return ResponseEntity.ok(service.actualizarContacto(contacto));
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
 	}
 	
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminarContacto(@PathVariable Long id){
-		service.eliminarContacto(id);
-        return ResponseEntity.noContent().build();
+        try {
+            service.eliminarContacto(id);
+        
+            return ResponseEntity.ok().build();
+        }
+        catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
 	}
 }
