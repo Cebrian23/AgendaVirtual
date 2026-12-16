@@ -9,7 +9,7 @@ public class UsuarioContactoId implements Serializable {
     private Long usuarioId;
     private Long contactoId;
     
-    UsuarioContactoId() {}
+    public UsuarioContactoId() {}
 
     public UsuarioContactoId(Long usuarioId, Long contactoId) {
 		this.usuarioId = usuarioId;

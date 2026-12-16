@@ -28,18 +28,18 @@ public class UsuarioContacto {
     @Column(nullable = false, length = 200)
     private String alias;
     
-    UsuarioContacto(){
+    public UsuarioContacto(){
     	this.alias = "";
     }
     
-    UsuarioContacto(Usuario usuario, Contacto contacto){
+    public UsuarioContacto(Usuario usuario, Contacto contacto){
     	this.id = new UsuarioContactoId(usuario.getId(), contacto.getId());
     	this.usuario = usuario;
     	this.contacto = contacto;
     	this.alias = "";
     }
     
-    UsuarioContacto(Usuario usuario, Contacto contacto, String alias){
+    public UsuarioContacto(Usuario usuario, Contacto contacto, String alias){
     	this.id = new UsuarioContactoId(usuario.getId(), contacto.getId());
     	this.usuario = usuario;
     	this.contacto = contacto;
