@@ -23,7 +23,7 @@ public class Usuario extends DatosTelefono {
 	@Column(nullable = false, length = 150)
     private String password;
     
-    Usuario(){
+    public Usuario(){
     	setNombre("");
     	setApellidos("");
     	setPrefijo("");
@@ -32,7 +32,7 @@ public class Usuario extends DatosTelefono {
     	this.password = "";
     }
 
-    Usuario(String Nombre, String Apellidos,
+    public Usuario(String Nombre, String Apellidos,
     		String Email, String Password) {
     	setNombre(Nombre);
     	setApellidos(Apellidos);
@@ -42,7 +42,7 @@ public class Usuario extends DatosTelefono {
     	this.password = Password;
     }
     
-    Usuario(String Nombre, String Apellidos,
+    public Usuario(String Nombre, String Apellidos,
     		String Prefijo, String Telefono,
     		String Email, String Password) {
         setNombre(Nombre);
