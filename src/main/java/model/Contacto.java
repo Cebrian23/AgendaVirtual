@@ -13,12 +13,12 @@ public class Contacto extends DatosTelefono {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 	
-    Contacto(){
+    public Contacto(){
         setPrefijo("");
         setNumero("");
     }
 
-    Contacto(String Prefijo, String Numero) {
+    public Contacto(String Prefijo, String Numero) {
         setTelefono(Prefijo, Numero);
     }
     
