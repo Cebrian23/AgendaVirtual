@@ -50,7 +50,7 @@ public class ContactoController {
 	}
 	
 	@PutMapping
-	public ResponseEntity<Contacto> actualizarContacto(@RequestBody Contacto contacto){
+	public ResponseEntity<Contacto> actualizarContacto(@RequestBody Contacto contacto) {
         try {
             return ResponseEntity.ok(service.actualizarContacto(contacto));
         }
@@ -60,7 +60,7 @@ public class ContactoController {
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> eliminarContacto(@PathVariable Long id){
+	public ResponseEntity<Void> eliminarContacto(@PathVariable Long id) {
         try {
             service.eliminarContacto(id);
         
