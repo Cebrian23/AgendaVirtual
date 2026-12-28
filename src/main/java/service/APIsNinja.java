@@ -44,7 +44,7 @@ public class APIsNinja {
 						
 			return responseJSON.get("is_valid").getAsBoolean();
 		}
-		catch (Exception e){
+		catch (Exception e) {
 			e.printStackTrace();
 		}
 		
@@ -76,7 +76,7 @@ public class APIsNinja {
 						
 			return responseJSON.get("is_valid").getAsBoolean();
 		}
-		catch (Exception e){
+		catch (Exception e) {
 			e.printStackTrace();
 		}
 		

@@ -6,7 +6,7 @@ public class Validations {
 		int charNumber = 0;
 		int numNumber = 0;
 
-        if(Password == "" || Password.length() < 8){
+        if(Password == "" || Password.length() < 8) {
             return false;
         }
 		
