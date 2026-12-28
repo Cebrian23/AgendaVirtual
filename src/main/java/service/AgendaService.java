@@ -12,7 +12,7 @@ public class AgendaService {
 	private final AgendaRepository repository;
 	private final APIsNinja apiNinja;
 
-	AgendaService(AgendaRepository repository, APIsNinja apiNinja) {
+	public AgendaService(AgendaRepository repository, APIsNinja apiNinja) {
         this.repository = repository;
         this.apiNinja = apiNinja;
 	}
