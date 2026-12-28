@@ -51,7 +51,7 @@ public class AgendaController {
     }
 	
 	@PutMapping
-	public ResponseEntity<Usuario> actualizarPersona(@RequestBody Usuario usuario){
+	public ResponseEntity<Usuario> actualizarPersona(@RequestBody Usuario usuario) {
         try {
             return ResponseEntity.ok(service.actualizarPersona(usuario));
         }
@@ -61,7 +61,7 @@ public class AgendaController {
 	}
 	
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> eliminarPersona(@PathVariable Long id){
+	public ResponseEntity<Void> eliminarPersona(@PathVariable Long id) {
         try {
             service.eliminarPersona(id);
 
