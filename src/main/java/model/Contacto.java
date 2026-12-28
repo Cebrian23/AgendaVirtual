@@ -13,7 +13,7 @@ public class Contacto extends DatosTelefono {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 	
-    public Contacto(){
+    public Contacto() {
         setPrefijo("");
         setNumero("");
     }
