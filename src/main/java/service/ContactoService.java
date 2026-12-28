@@ -12,12 +12,12 @@ public class ContactoService {
 	private final ContactoRepository repository;
 	private final APIsNinja apiNinja;
 	
-	ContactoService(ContactoRepository repository, APIsNinja apiNinja) {
+	public ContactoService(ContactoRepository repository, APIsNinja apiNinja) {
 		this.repository = repository;
 		this.apiNinja = apiNinja;
 	}
 	
-	public List<Contacto> obtenerContactos(){
+	public List<Contacto> obtenerContactos() {
 		return repository.findAll();
 	}
 
