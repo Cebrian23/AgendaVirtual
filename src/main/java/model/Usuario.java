@@ -23,7 +23,7 @@ public class Usuario extends DatosTelefono {
 	@Column(nullable = false, length = 150)
     private String password;
     
-    public Usuario(){
+    public Usuario() {
     	setNombre("");
     	setApellidos("");
     	setPrefijo("");
