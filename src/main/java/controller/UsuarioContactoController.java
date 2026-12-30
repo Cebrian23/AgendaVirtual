@@ -45,7 +45,7 @@ public class UsuarioContactoController {
     @PostMapping
 	public ResponseEntity<UsuarioContacto> crearContactoUsuario(@RequestBody Usuario usuario, @RequestBody Contacto contacto) {
 		try {
-			return ResponseEntity.ok(service.crearUsuarioContacto(usuario, contacto));
+			return ResponseEntity.ok(service.crearContactoUsuario(usuario, contacto));
 		}
 		catch (IllegalArgumentException e) {
 			return ResponseEntity.badRequest().build();
@@ -55,7 +55,7 @@ public class UsuarioContactoController {
 	@PutMapping
 	public ResponseEntity<UsuarioContacto> actualizarContactoUsuario(@RequestBody UsuarioContacto contacto) {
         try {
-            return ResponseEntity.ok(service.actualizarUsuarioContacto(contacto));
+            return ResponseEntity.ok(service.actualizarContactoUsuario(contacto));
         }
         catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
@@ -65,7 +65,7 @@ public class UsuarioContactoController {
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminarContactoUsuario(@PathVariable UsuarioContactoId id) {
         try {
-            service.eliminarUsuarioContacto(id);
+            service.eliminarContactoUsuario(id);
         
             return ResponseEntity.ok().build();
         }
