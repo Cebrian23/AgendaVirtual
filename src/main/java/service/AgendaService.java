@@ -10,10 +10,12 @@ import repository.AgendaRepository;
 @Service
 public class AgendaService {
 	private final AgendaRepository repository;
+    private final UsuarioContactoService serviceUsuarioContacto;
 	private final APIsNinja apiNinja;
 
-	public AgendaService(AgendaRepository repository, APIsNinja apiNinja) {
+	public AgendaService(AgendaRepository repository, UsuarioContactoService serviceUsuarioContacto, APIsNinja apiNinja) {
         this.repository = repository;
+        this.serviceUsuarioContacto = serviceUsuarioContacto;
         this.apiNinja = apiNinja;
 	}
 
@@ -65,6 +67,8 @@ public class AgendaService {
         if (!repository.existsById(id)) {
             throw new IllegalArgumentException("No se encontró la persona con el ID proporcionado");
         }
+
+        serviceUsuarioContacto.eliminarContactosUsuarioByUsuario(id);
 
         repository.deleteById(id);
     }
