@@ -41,13 +41,13 @@ public class UsuarioContactoService {
         return repository.findById(id).orElseThrow(() -> new IllegalArgumentException("No se encontró la relación con el ID proporcionado"));
     }
 
-    public UsuarioContacto crearUsuarioContacto(Usuario usuario, Contacto contacto) {
+    public UsuarioContacto crearContactoUsuario(Usuario usuario, Contacto contacto) {
         UsuarioContacto usuarioContacto = new UsuarioContacto(usuario, contacto);
 
         return repository.save(usuarioContacto);
     }
 
-    public UsuarioContacto actualizarUsuarioContacto(UsuarioContacto usuarioContacto) {
+    public UsuarioContacto actualizarContactoUsuario(UsuarioContacto usuarioContacto) {
         if (!repository.existsById(usuarioContacto.getId())) {
             throw new IllegalArgumentException("No se encontró la relación con el ID proporcionado");
         }
@@ -55,11 +55,21 @@ public class UsuarioContactoService {
         return repository.save(usuarioContacto);
     }
 
-    public void eliminarUsuarioContacto(UsuarioContactoId id) {
+    public void eliminarContactoUsuario(UsuarioContactoId id) {
         if (!repository.existsById(id)) {
             throw new IllegalArgumentException("No se encontró la relación con el ID proporcionado");
         }
 
         repository.deleteById(id);
+    }
+
+    public void eliminarContactosUsuarioByUsuario(Long id) {
+        List<UsuarioContacto> repositoryAux = repository.findAll();
+
+        for(UsuarioContacto contacto : repositoryAux) {
+            if(contacto.getUsuario().getId() == id) {
+                eliminarContactoUsuario(contacto.getId());
+            }
+        }
     }
 }
